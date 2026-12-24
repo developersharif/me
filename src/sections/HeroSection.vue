@@ -1,301 +1,149 @@
 <template>
-  <section id="hero" ref="root" class="hero" data-theme="paper" aria-label="Introduction">
-    <div class="hero__inner container">
-      <div class="hero__top mono">
-        <span data-hero>{{ data.eyebrow }}</span>
-        <span class="muted" data-hero>Est. {{ site.since }}</span>
+  <header class="hero">
+    <div class="hero__text">
+      <nav aria-label="Main">
+        <a class="hero__name" href="#">{{ name }}</a>
+        <a v-for="n in nav" :key="n.id" :href="`#${n.id}`">{{ n.label }}</a>
+      </nav>
+
+      <div>
+        <h1>
+          <template v-for="(part, i) in data.statement" :key="i">
+            <template v-if="typeof part === 'string'">{{ part }}</template>
+            <a
+              v-else
+              :href="`#${part.project}`"
+              :class="{ on: active === part.project }"
+              :style="{ '--c': byId[part.project].color }"
+              @pointerenter="show($event, part.project)"
+              @pointerleave="active = ''"
+              @focus="active = part.project"
+              @blur="active = ''"
+            >{{ part.label || byId[part.project].title }}</a>
+          </template>
+        </h1>
+        <p class="hero__note">{{ data.note }}</p>
       </div>
+    </div>
 
-      <h1 ref="nameEl" class="hero__name display" :aria-label="data.name">
-        <span v-for="(ch, i) in chars" :key="i" class="hero__mask" aria-hidden="true">
-          <span class="hero__char">{{ ch }}</span>
-        </span>
-      </h1>
-
-      <div class="hero__row">
-        <p ref="roleEl" class="hero__role display">{{ data.role }}</p>
-        <div class="hero__aside">
-          <p class="hero__intro" data-hero>{{ data.intro }}</p>
-          <ul class="hero__meta mono">
-            <li v-for="m in data.meta" :key="m" data-hero>{{ m }}</li>
-          </ul>
-        </div>
+    <div class="hero__stage">
+      <img
+        class="hero__photo"
+        :src="asset('assets/work/workspace-1600.webp')"
+        :srcset="`${asset('assets/work/desk-900.webp')} 900w, ${asset('assets/work/workspace-1600.webp')} 1536w`"
+        sizes="(min-width: 960px) 85vw, 100vw"
+        :width="data.photo.w"
+        :height="data.photo.h"
+        :alt="data.photo.alt"
+        fetchpriority="high"
+      />
+      <!-- Decorative repeats of the shots in the Work section, only on the two-column layout. -->
+      <div v-if="wide" aria-hidden="true" inert>
+        <ProjectShot
+          v-for="p in named"
+          :key="p.id"
+          class="hero__shot"
+          :class="{ on: active === p.id }"
+          :project="p"
+          sizes="45vw"
+          eager
+        />
       </div>
     </div>
-
-    <div ref="scopeEl" class="hero__scope">
-      <Oscilloscope />
-    </div>
-
-    <div ref="hintEl" class="hero__hint container mono muted" data-hero>
-      <span>{{ data.scrollHint }}</span>
-      <i class="hero__tick" aria-hidden="true"></i>
-    </div>
-  </section>
+  </header>
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SplitText } from 'gsap/SplitText';
-import Oscilloscope from '../components/Oscilloscope.vue';
-import type { PortfolioData } from '../types';
-import { site as siteState } from '../composables/useSiteState';
-import { getLenis } from '../composables/useSmoothScroll';
+import { onMounted, ref } from 'vue';
+import type { PortfolioData, Project } from '../types';
+import { asset } from '../assets';
+import ProjectShot from '../components/ProjectShot.vue';
 
-const props = defineProps<{ data: PortfolioData['hero']; site: PortfolioData['site'] }>();
+const props = defineProps<{
+  data: PortfolioData['hero'];
+  name: string;
+  nav: PortfolioData['nav'];
+  projects: Project[];
+}>();
 
-const root = ref<HTMLElement | null>(null);
-const nameEl = ref<HTMLElement | null>(null);
-const roleEl = ref<HTMLElement | null>(null);
-const scopeEl = ref<HTMLElement | null>(null);
-const hintEl = ref<HTMLElement | null>(null);
+const byId = Object.fromEntries(props.projects.map((p) => [p.id, p]));
+const named = props.data.statement.flatMap((s) => (typeof s === 'string' ? [] : [byId[s.project]]));
 
-const chars = computed(() => Array.from(props.data.name));
+const active = ref('');
+const wide = ref(false);
 
-let ctx: gsap.Context | undefined;
-let tickFn: (() => void) | undefined;
-
-const introReady = () =>
-  new Promise<void>((resolve) => {
-    if (siteState.introDone) return resolve();
-    const stop = watch(
-      () => siteState.introDone,
-      (v) => {
-        if (v) {
-          stop();
-          resolve();
-        }
-      }
-    );
-  });
-
-const fontsReady = () => {
-  const fonts = (document as Document & { fonts?: FontFaceSet }).fonts;
-  return fonts?.ready ? fonts.ready.then(() => undefined) : Promise.resolve();
-};
+function show(e: PointerEvent, id: string) {
+  if (e.pointerType !== 'touch') active.value = id;
+}
 
 onMounted(() => {
-  if (!root.value) return;
-  ctx = gsap.context(() => {
-    const mm = gsap.matchMedia();
-
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const charEls = gsap.utils.toArray<HTMLElement>('.hero__char');
-      const items = gsap.utils.toArray<HTMLElement>('[data-hero]');
-      let split: SplitText | undefined;
-
-      // Hidden until the curtain lifts.
-      gsap.set(charEls, { yPercent: 112 });
-      gsap.set(items, { autoAlpha: 0, y: 16 });
-      gsap.set(roleEl.value, { autoAlpha: 0 });
-      gsap.set(scopeEl.value, { scaleX: 0, transformOrigin: '0 50%' });
-
-      Promise.all([fontsReady(), introReady()]).then(() => {
-        if (roleEl.value) {
-          split = SplitText.create(roleEl.value, { type: 'lines', mask: 'lines', linesClass: 'split-line' });
-          gsap.set(split.lines, { yPercent: 112 });
-          gsap.set(roleEl.value, { autoAlpha: 1 });
-        }
-        const tl = gsap.timeline({
-          defaults: { ease: 'power4.out' },
-          onComplete: () => {
-            split?.revert();
-            gsap.set([charEls, items], { clearProps: 'transform' });
-          },
-        });
-        tl.to(charEls, { yPercent: 0, duration: 1.35, stagger: 0.055 }, 0)
-          .to(split?.lines ?? [], { yPercent: 0, duration: 1.1, stagger: 0.09 }, 0.4)
-          .to(items, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.06 }, 0.55)
-          .to(scopeEl.value, { scaleX: 1, duration: 1.5, ease: 'power3.inOut' }, 0.45);
-      });
-
-      // Parallax + fade as the hero leaves.
-      gsap.to(nameEl.value, {
-        yPercent: 24,
-        ease: 'none',
-        scrollTrigger: { trigger: root.value, start: 'top top', end: 'bottom top', scrub: true },
-      });
-      gsap.to(hintEl.value, {
-        autoAlpha: 0,
-        ease: 'none',
-        scrollTrigger: { trigger: root.value, start: 'top top', end: '25% top', scrub: true },
-      });
-
-      // Kinetic skew driven by scroll velocity; only while the hero is on screen.
-      let active = true;
-      const skewTo = gsap.quickTo(nameEl.value, 'skewX', { duration: 0.55, ease: 'power3' });
-      tickFn = () => {
-        if (!active) return;
-        const lenis = getLenis();
-        const v = lenis && typeof lenis.velocity === 'number' ? lenis.velocity : 0;
-        skewTo(gsap.utils.clamp(-9, 9, v * -0.1));
-      };
-      gsap.ticker.add(tickFn);
-      ScrollTrigger.create({
-        trigger: root.value,
-        start: 'top bottom',
-        end: 'bottom top',
-        onToggle: (self) => {
-          active = self.isActive;
-          if (!active) skewTo(0);
-        },
-      });
-
-      return () => {
-        if (tickFn) gsap.ticker.remove(tickFn);
-        split?.revert();
-      };
-    });
-  }, root.value);
+  const mq = window.matchMedia('(min-width: 960px)');
+  const sync = () => (wide.value = mq.matches);
+  mq.addEventListener('change', sync);
+  sync();
 });
-
-onBeforeUnmount(() => ctx?.revert());
 </script>
 
 <style scoped>
-.hero {
-  min-height: 100svh;
-  display: grid;
-  grid-template-rows: 1fr auto auto;
-  padding-top: var(--nav-h);
-}
-
-.hero__inner {
+.hero__text {
   display: flex;
   flex-direction: column;
-  padding-top: 2vh;
-}
-
-.hero__top {
-  display: flex;
   justify-content: space-between;
-  gap: 16px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
+  gap: 56px;
+  padding: 24px var(--gutter) 40px;
 }
 
-.hero__top span:last-child {
-  white-space: nowrap;
-}
-
-.hero__name {
+nav {
   display: flex;
-  margin-top: auto;
-  margin-left: -0.045em;
-  padding-top: 6vh;
-  font-size: clamp(5.2rem, min(23.5vw, 34vh), 27rem);
-  font-weight: 500;
-  line-height: 0.82;
-  letter-spacing: -0.035em;
-  will-change: transform;
+  flex-wrap: wrap;
+  gap: 4px clamp(14px, 2vw, 28px);
 }
+nav a { padding: 6px 0; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.hero__name { margin-right: auto; font-weight: 700; }
 
-.hero__mask {
-  display: inline-block;
-  overflow: hidden;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-}
-
-.hero__char {
-  display: inline-block;
-  will-change: transform;
-}
-
-.hero__row {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 6vw;
-  align-items: end;
-  margin-top: clamp(20px, 4vh, 48px);
-  padding-bottom: clamp(24px, 5vh, 56px);
-}
-
-.hero__role {
-  font-size: clamp(1.45rem, 2.4vw + 0.45rem, 3.3rem);
-  font-style: italic;
-  font-weight: 400;
-  line-height: 1.06;
-  font-variation-settings: 'opsz' 72, 'SOFT' 60, 'WONK' 1;
-  max-width: 17ch;
-}
-
-.hero__aside {
-  max-width: 46ch;
-  justify-self: end;
-}
-
-.hero__intro {
-  font-size: clamp(1rem, 0.35vw + 0.9rem, 1.15rem);
-  line-height: 1.6;
+h1 {
+  font-size: clamp(1.75rem, 1.1rem + 2.1vw, 3.25rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
   text-wrap: pretty;
 }
 
-.hero__meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 22px;
-  margin-top: 20px;
+h1 a {
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  /* A marker stroke that fills the word when it is pointed at. */
+  background: linear-gradient(var(--c), var(--c)) 0 92% / 100% 0.16em no-repeat;
+  transition: background-size 0.3s var(--out);
 }
+h1 a:hover, h1 a.on { color: inherit; background-size: 100% 88%; }
 
-.hero__meta li {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.hero__note { margin-top: 28px; color: var(--soft); }
+
+.hero__stage { position: relative; overflow: hidden; }
+.hero__photo { width: 100%; height: auto; }
+
+.hero__shot {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path 0.45s var(--out);
 }
+.hero__shot.on { z-index: 1; clip-path: inset(0); }
 
-.hero__meta li::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.hero__scope {
-  height: clamp(96px, 16vh, 168px);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  will-change: transform;
-}
-
-.hero__hint {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  height: 60px;
-}
-
-.hero__tick {
-  width: 1px;
-  height: 18px;
-  background: currentColor;
-  animation: tick 1.7s var(--ease-inout) infinite;
-}
-
-@keyframes tick {
-  0%   { transform: scaleY(0); transform-origin: top; }
-  45%  { transform: scaleY(1); transform-origin: top; }
-  55%  { transform: scaleY(1); transform-origin: bottom; }
-  100% { transform: scaleY(0); transform-origin: bottom; }
-}
-
-@media (max-width: 767px) {
-  .hero__name {
-    font-size: clamp(4.6rem, 25vw, 9rem);
-    padding-top: 4vh;
+@media (min-width: 960px) {
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 100svh;
+    min-height: 680px;
+    max-height: 1100px;
   }
-  .hero__row {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .hero__aside {
-    justify-self: start;
-  }
-  .hero__role {
-    max-width: none;
+  .hero__photo {
+    height: 100%;
+    object-fit: cover;
+    object-position: 14% 50%;
   }
 }
 </style>

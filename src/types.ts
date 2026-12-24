@@ -1,29 +1,23 @@
-export type Level = 'master' | 'adept' | 'familiar' | 'novice';
-
 export interface ImageRef {
   slug: string;
   w: number;
   h: number;
   alt: string;
-  fit?: 'cover' | 'contain';
   caption?: string;
-}
-
-export interface NavItem {
-  id: string;
-  label: string;
 }
 
 export interface Project {
   id: string;
   title: string;
-  kicker?: string;
   desc: string;
+  /** Flat colour behind the screenshot, reused as the name highlight in the hero. */
+  color: string;
   link?: string;
   repo?: string;
-  tech?: string[];
+  tech: string[];
+  /** A project shows either a screenshot or terminal output. */
   image?: ImageRef;
-  plate?: { type: 'terminal'; lines: string[] };
+  terminal?: string[];
 }
 
 export interface MoreProject {
@@ -31,81 +25,37 @@ export interface MoreProject {
   desc: string;
   link?: string;
   repo?: string;
-  tech?: string[];
 }
 
-export interface Skill {
-  name: string;
-  level: Level;
-  description: string;
-}
-
-export interface SkillGroup {
-  id: string;
+export interface Post {
   title: string;
-  subtitle: string;
-  skills: Skill[];
+  date: string;
+  link: string;
 }
 
-export interface TimelineItem {
-  year: string;
-  title: string;
-  desc: string;
-}
+/** Hero text: plain strings, or a reference to a project by id. */
+export type StatementPart = string | { project: string; label?: string };
 
 export interface PortfolioData {
-  site: { name: string; title: string; since: number; stack: string };
-  nav: NavItem[];
-  hero: {
-    eyebrow: string;
-    name: string;
-    role: string;
-    intro: string;
-    meta: string[];
-    scrollHint: string;
-  };
+  name: string;
+  nav: { id: string; label: string }[];
+  hero: { statement: StatementPart[]; note: string; photo: { w: number; h: number; alt: string } };
+  work: { heading: string; projects: Project[]; moreTitle: string; more: MoreProject[] };
   about: {
     heading: string;
-    lede: string;
     story: string[];
-    highlightsTitle: string;
-    highlights: { icon: string; text: string }[];
-    focus: {
-      researchTitle: string;
-      research: string[];
-      learningTitle: string;
-      learning: string[];
-    };
-    plates: ImageRef[];
-    timelineTitle: string;
-    timeline: TimelineItem[];
+    photo: ImageRef;
+    jobsTitle: string;
+    jobs: { title: string; org: string; period: string }[];
+    skillsTitle: string;
+    skills: { label: string; items: string[] }[];
   };
-  skills: {
-    heading: string;
-    intro: string;
-    levels: Record<Level, { bars: number; label: string }>;
-    marquee: string[];
-    groups: SkillGroup[];
-  };
-  work: {
-    heading: string;
-    intro: string;
-    featured: Project[];
-    moreTitle: string;
-    more: MoreProject[];
-  };
-  experience: {
-    heading: string;
-    intro: string;
-    entries: { title: string; org: string; period: string; desc: string }[];
-  };
-  writing: { heading: string; intro: string; medium: string };
+  writing: { heading: string; medium: string; posts: Post[] };
   contact: {
     heading: string;
     line: string;
     email: string;
     links: { label: string; href: string }[];
     cv: string;
-    status: string;
   };
 }

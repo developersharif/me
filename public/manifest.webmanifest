@@ -3,7 +3,7 @@
   "short_name": "Sharif",
   "start_url": "/me/",
   "display": "standalone",
-  "background_color": "#0f0e0c",
-  "theme_color": "#0f0e0c",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [{ "src": "/me/favicon.svg", "sizes": "64x64", "type": "image/svg+xml" }]
 }

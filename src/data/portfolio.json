@@ -1,273 +1,368 @@
 {
-  "site": {
-    "name": "Sharif",
-    "title": "Sharif — Fullstack Engineer & Toolmaker",
-    "since": 2018,
-    "stack": "Vue 3 · GSAP · Lenis"
-  },
+  "name": "Sharif",
   "nav": [
-    { "id": "about", "label": "Story" },
-    { "id": "skills", "label": "Stack" },
-    { "id": "work", "label": "Work" },
-    { "id": "experience", "label": "Log" },
-    { "id": "writing", "label": "Writing" },
-    { "id": "contact", "label": "Contact" }
+    {
+      "id": "work",
+      "label": "Work"
+    },
+    {
+      "id": "about",
+      "label": "About"
+    },
+    {
+      "id": "writing",
+      "label": "Writing"
+    },
+    {
+      "id": "contact",
+      "label": "Contact"
+    }
   ],
   "hero": {
-    "eyebrow": "Fullstack engineer & toolmaker",
-    "name": "Sharif",
-    "role": "I build realtime systems, developer tools, and the software that ships them.",
-    "intro": "From a WebRTC video platform to a C/C++ toolchain that packages Python, PHP and Node apps into a single binary. Self-taught since 2018, shipping since day one.",
-    "meta": ["Founder, RealBrain", "Software Engineer, Doplac", "Building since 2018"],
-    "scrollHint": "Scroll"
-  },
-  "about": {
-    "heading": "From Wapka to RealBrain.",
-    "lede": "A self-taught path that started on a mobile site builder and led to C/C++ toolchains, WebRTC signaling and production systems.",
-    "story": [
-      "I first discovered the magic of building for the web through <a href='https://web.archive.org/web/20081225005834/http://www.wapka.mobi/wapka_index.html' target='_blank' rel='noopener noreferrer'>Wapka</a>. Inspired, I created FriendsClub, a small social platform where people could post, chat, and connect.",
-      "When <a href='https://web.archive.org/web/20190121055018/http://wapka.mobi/' target='_blank' rel='noopener noreferrer'>Wapka shut down</a>, I doubled down on learning to build it all myself. PHP was my starting point, then JavaScript to rebuild FriendsClub from scratch. That rebuild became the pattern for everything since: find the missing tool, then build it."
+    "statement": [
+      "I’m Sharif. When I can’t find the right tool, I build it: ",
+      {
+        "project": "pinetalk"
+      },
+      " for video calls, ",
+      {
+        "project": "bgremover",
+        "label": "BG Remover"
+      },
+      " for cutting out photos offline, ",
+      {
+        "project": "easycap"
+      },
+      " for recording screens, ",
+      {
+        "project": "phpgui"
+      },
+      " for desktop apps in PHP, and ",
+      {
+        "project": "ubuilder"
+      },
+      " for packing any of it into one file."
     ],
-    "highlightsTitle": "Leveling up",
-    "highlights": [
-      { "icon": "cpu", "text": "Explored Python & C for competitive programming and problem solving" },
-      { "icon": "smartphone", "text": "Built an Android WebView app for FriendsClub" },
-      { "icon": "layers", "text": "Learned full-stack: Core PHP, Laravel, Node.js, Express, Python (FastAPI, Django), and Java" },
-      { "icon": "terminal", "text": "Adopted Linux & Bash for server management and automation" }
-    ],
-    "focus": {
-      "researchTitle": "Research areas",
-      "research": [
-        "Realtime communication (WebRTC, WebSockets)",
-        "Systems & packaging (C/C++, native toolchains)",
-        "Developer tools & DX",
-        "Product design & practical problem solving"
-      ],
-      "learningTitle": "Learning path",
-      "learning": [
-        "Advanced systems design",
-        "Low-level performance tuning",
-        "Better testing cultures",
-        "Polished UX & motion craft"
-      ]
-    },
-    "plates": [
-      { "slug": "friendsclub", "w": 512, "h": 640, "alt": "FriendsClub community site", "caption": "FriendsClub, the first thing I ever shipped — 2018" },
-      { "slug": "workspace", "w": 1184, "h": 864, "alt": "Sharif's desk and workspace", "caption": "Where most of this gets built" }
-    ],
-    "timelineTitle": "Timeline",
-    "timeline": [
-      { "year": "2018", "title": "Spark & first build", "desc": "Wapka inspires FriendsClub; first steps into web dev" },
-      { "year": "2019", "title": "Rebuild & web foundations", "desc": "PHP and JavaScript rebuild of FriendsClub; early users return" },
-      { "year": "2020", "title": "Competitive programming", "desc": "Python and C for contests; deeper algorithms & data structures" },
-      { "year": "2023", "title": "RealBrain founded", "desc": "Delivering custom software for local clients" },
-      { "year": "2023", "title": "Realtime & desktop", "desc": "WebRTC/WebSocket experiments; EasyCap and utility apps" },
-      { "year": "2024", "title": "Software Engineer @ Doplac", "desc": "Professional engineering while continuing indie projects" },
-      { "year": "2024", "title": "PineTalk", "desc": "Video chat platform using WebRTC and scalable signaling" },
-      { "year": "2025", "title": "UBuilder & tooling", "desc": "C/C++ framework to package Python/PHP/Node apps into a single binary" }
-    ]
-  },
-  "skills": {
-    "heading": "The stack.",
-    "intro": "Signal strength, not percentages. Four bars means I reach for it without thinking. One bar means I'm still learning it.",
-    "levels": {
-      "master": { "bars": 4, "label": "Master" },
-      "adept": { "bars": 3, "label": "Adept" },
-      "familiar": { "bars": 2, "label": "Familiar" },
-      "novice": { "bars": 1, "label": "Learning" }
-    },
-    "marquee": ["Node.js", "Vue 3", "TypeScript", "WebSockets", "PHP", "Linux", "WebRTC", "Laravel", "Python", "C/C++", "Inertia.js", "Express"],
-    "groups": [
-      {
-        "id": "backend",
-        "title": "Backend & data",
-        "subtitle": "APIs and services that ship",
-        "skills": [
-          { "name": "Node.js", "level": "master", "description": "REST/WS services" },
-          { "name": "Express", "level": "master", "description": "Batteries-included web layer" },
-          { "name": "PHP", "level": "master", "description": "Core PHP + modern patterns" },
-          { "name": "Laravel", "level": "adept", "description": "Rapid app framework" },
-          { "name": "Python", "level": "adept", "description": "Automation & services" },
-          { "name": "FastAPI / Django", "level": "adept", "description": "Production APIs in Python" },
-          { "name": "PostgreSQL", "level": "adept", "description": "Relational data" },
-          { "name": "MySQL", "level": "adept", "description": "Relational databases" },
-          { "name": "Redis", "level": "adept", "description": "Caches, queues" },
-          { "name": "DragonflyDB", "level": "familiar", "description": "Modern in-memory database" },
-          { "name": "RabbitMQ", "level": "familiar", "description": "Message broker for async tasks" },
-          { "name": "FFmpeg", "level": "adept", "description": "Audio and video processing" },
-          { "name": "Docker", "level": "adept", "description": "Containers and deployment" },
-          { "name": "Kubernetes", "level": "familiar", "description": "Container orchestration" },
-          { "name": "Linux servers", "level": "master", "description": "Hosting and deployment" },
-          { "name": "C/C++", "level": "familiar", "description": "Core toolchains & bindings" }
-        ]
-      },
-      {
-        "id": "frontend",
-        "title": "Frontend",
-        "subtitle": "Useful, intuitive interfaces",
-        "skills": [
-          { "name": "Vue 3", "level": "master", "description": "Composition API, SPA/SSR" },
-          { "name": "TypeScript", "level": "master", "description": "Types across client/server" },
-          { "name": "Inertia.js", "level": "master", "description": "Monolithic SPAs with Laravel" },
-          { "name": "GSAP", "level": "adept", "description": "Tasteful motion & micro-interactions" },
-          { "name": "CSS", "level": "adept", "description": "Styling for the web" },
-          { "name": "React", "level": "adept", "description": "Component-driven UIs" },
-          { "name": "Alpine.js", "level": "adept", "description": "Minimalist JavaScript framework" },
-          { "name": "Svelte", "level": "novice", "description": "Lightweight, reactive UIs" },
-          { "name": "WebGL", "level": "familiar", "description": "3D graphics in the browser" },
-          { "name": "WebAssembly", "level": "familiar", "description": "High-performance web code" }
-        ]
-      },
-      {
-        "id": "systems",
-        "title": "Systems & tooling",
-        "subtitle": "Native, packaging, and performance",
-        "skills": [
-          { "name": "Make / CMake", "level": "adept", "description": "Build systems" },
-          { "name": "ONNX", "level": "adept", "description": "ML model deployment" },
-          { "name": "Tcl/Tk", "level": "adept", "description": "Cross-platform GUI dev" },
-          { "name": "Linux & Bash", "level": "master", "description": "Servers & automation" },
-          { "name": "NGINX", "level": "adept", "description": "Reverse proxy & TLS" },
-          { "name": "FrankenPHP", "level": "familiar", "description": "Modern PHP app server, written in Go" }
-        ]
-      },
-      {
-        "id": "realtime",
-        "title": "Realtime & RTC",
-        "subtitle": "Low-latency communication",
-        "skills": [
-          { "name": "WebSockets", "level": "master", "description": "Realtime signaling & chat" },
-          { "name": "WebRTC", "level": "adept", "description": "Media + data channels" }
-        ]
-      },
-      {
-        "id": "desktop",
-        "title": "Desktop & apps",
-        "subtitle": "Practical tools that help",
-        "skills": [
-          { "name": "BG Remover Offline", "level": "adept", "description": "ONNX/CUDA pipelines (app)" },
-          { "name": "EasyCap", "level": "adept", "description": "Screen capture toolkit" }
-        ]
-      }
-    ]
+    "note": "Fullstack engineer, self-taught since 2018. Founder of RealBrain.",
+    "photo": {
+      "w": 1536,
+      "h": 1024,
+      "alt": "Sharif at a desk with code open on two monitors"
+    }
   },
   "work": {
-    "heading": "Selected work.",
-    "intro": "Tools, platforms and products, from a private C/C++ packager to public apps with real users.",
-    "featured": [
-      {
-        "id": "ubuilder",
-        "title": "UBuilder",
-        "kicker": "Private toolchain",
-        "desc": "C/C++ framework that packages Python, PHP and Node apps into a single executable. One command in, one binary out.",
-        "tech": ["C/C++", "Python", "PHP", "Node.js"],
-        "plate": {
-          "type": "terminal",
-          "lines": [
-            "$ ubuilder build ./app --runtime php --target linux-x64",
-            "  ▸ resolving runtime        ok",
-            "  ▸ bundling app + assets    ok",
-            "  ▸ linking native shims     ok",
-            "  ▸ emitting ./dist/app      12.4 MB",
-            "✓ single binary ready"
-          ]
-        }
-      },
+    "heading": "Work",
+    "projects": [
       {
         "id": "pinetalk",
         "title": "PineTalk",
-        "kicker": "Realtime platform",
         "desc": "WebRTC video chat platform with WebSocket signaling, TURN/STUN and rooms that scale.",
         "link": "https://pinetalk.com",
-        "tech": ["WebRTC", "WebSocket", "Laravel", "Inertia.js", "coturn", "PeerJS"],
-        "image": { "slug": "pinetalk", "w": 1600, "h": 833, "alt": "PineTalk video room interface" }
+        "tech": [
+          "WebRTC",
+          "WebSocket",
+          "Laravel",
+          "Inertia.js",
+          "coturn",
+          "PeerJS"
+        ],
+        "image": {
+          "slug": "pinetalk",
+          "w": 1600,
+          "h": 833,
+          "alt": "PineTalk video room interface"
+        },
+        "color": "#86cfae"
       },
       {
         "id": "bgremover",
         "title": "BG Remover Offline",
-        "kicker": "Desktop app",
         "desc": "Local background removal with GPU acceleration. No uploads, no accounts, just fast results.",
         "link": "https://bgremover.realbrain.cc/",
-        "tech": ["ONNX", "Python 3", "Tkinter", "CUDA"],
-        "image": { "slug": "bgremover", "w": 1600, "h": 900, "alt": "BG Remover Offline application window" }
+        "tech": [
+          "ONNX",
+          "Python 3",
+          "Tkinter",
+          "CUDA"
+        ],
+        "image": {
+          "slug": "bgremover",
+          "w": 1600,
+          "h": 900,
+          "alt": "BG Remover Offline application window"
+        },
+        "color": "#f7c548"
       },
       {
         "id": "easycap",
         "title": "EasyCap",
-        "kicker": "Desktop toolkit",
         "desc": "Lightweight screen recorder toolkit with both a CLI and a GUI.",
-        "tech": ["Desktop", "Python 3", "Tkinter", "FFmpeg"],
-        "image": { "slug": "easycap", "w": 913, "h": 865, "alt": "EasyCap screen recorder window", "fit": "contain" }
+        "tech": [
+          "Python 3",
+          "Tkinter",
+          "FFmpeg"
+        ],
+        "image": {
+          "slug": "easycap",
+          "w": 913,
+          "h": 865,
+          "alt": "EasyCap screen recorder window"
+        },
+        "color": "#92c1f2"
       },
       {
         "id": "phpgui",
         "title": "PHP GUI",
-        "kicker": "Open source",
         "desc": "Cross-platform GUI development package for PHP, built on Tcl/Tk.",
-        "link": "https://github.com/developersharif/php-gui",
         "repo": "https://github.com/developersharif/php-gui",
-        "tech": ["PHP", "Tcl/Tk", "Desktop"],
-        "image": { "slug": "phpgui", "w": 1600, "h": 923, "alt": "PHP GUI demo window" }
+        "tech": [
+          "PHP",
+          "Tcl/Tk"
+        ],
+        "image": {
+          "slug": "phpgui",
+          "w": 1600,
+          "h": 923,
+          "alt": "PHP GUI demo window"
+        },
+        "color": "#f79777"
       },
       {
         "id": "ridemint",
         "title": "Luxury Car Booking",
-        "kicker": "Client product",
         "desc": "Digitizes the entire booking and management workflow for a luxury car service, for customers and the business.",
         "link": "https://ridemintnyc.com/",
-        "tech": ["Laravel", "MySQL", "Redis"],
-        "image": { "slug": "ridemint", "w": 1469, "h": 605, "alt": "Ride Mint NYC booking website" }
+        "tech": [
+          "Laravel",
+          "MySQL",
+          "Redis"
+        ],
+        "image": {
+          "slug": "ridemint",
+          "w": 1469,
+          "h": 605,
+          "alt": "Ride Mint NYC booking website"
+        },
+        "color": "#cdd3c1"
       },
       {
         "id": "tinygram",
         "title": "Tinygram",
-        "kicker": "Open source",
         "desc": "A social platform for visual storytelling. Share moments, connect with friends, explore.",
-        "link": "https://github.com/developersharif/tinygram",
         "repo": "https://github.com/developersharif/tinygram",
-        "tech": ["Laravel 10", "MySQL", "WebSocket", "DragonflyDB", "React (chat)"],
-        "image": { "slug": "tinygram", "w": 1532, "h": 919, "alt": "Tinygram feed" }
+        "tech": [
+          "Laravel 10",
+          "MySQL",
+          "WebSocket",
+          "DragonflyDB",
+          "React (chat)"
+        ],
+        "image": {
+          "slug": "tinygram",
+          "w": 1532,
+          "h": 919,
+          "alt": "Tinygram feed"
+        },
+        "color": "#f3b3cf"
+      },
+      {
+        "id": "ubuilder",
+        "title": "UBuilder",
+        "desc": "C/C++ framework that packages Python, PHP and Node apps into a single executable. One command in, one binary out.",
+        "tech": [
+          "C/C++",
+          "Python",
+          "PHP",
+          "Node.js"
+        ],
+        "color": "#a9b0f2",
+        "terminal": [
+          "$ ubuilder build ./app --runtime php --target linux-x64",
+          "  ▸ resolving runtime        ok",
+          "  ▸ bundling app + assets    ok",
+          "  ▸ linking native shims     ok",
+          "  ▸ emitting ./dist/app      12.4 MB",
+          "✓ single binary ready"
+        ]
       }
     ],
     "moreTitle": "Also built",
     "more": [
-      { "title": "Microcredit Manager", "desc": "Microcredit loan management app for local clients.", "tech": ["Core PHP", "MySQL 5"] },
-      { "title": "News Portal CMS", "desc": "Bespoke content management tailored to client workflows.", "link": "https://web.archive.org/web/20220423103442/https://newsnarayanganjbd.com/", "tech": ["PHP", "MySQL"] },
-      { "title": "Screenshot Capture", "desc": "Node.js package to capture website screenshots with Puppeteer.", "link": "https://www.npmjs.com/package/screenshot-capture-tool", "repo": "https://github.com/developersharif/screenshot-capture", "tech": ["Node.js", "Puppeteer", "npm"] },
-      { "title": "PHP Micro Framework", "desc": "Lightweight PHP micro framework for building web applications.", "link": "https://github.com/grayphp/micro", "repo": "https://github.com/grayphp/micro", "tech": ["PHP"] },
-      { "title": "FriendsClub Android", "desc": "Android WebView app for the FriendsClub community.", "link": "https://github.com/grayphp/micro", "tech": ["Android", "WebView"] },
-      { "title": "FriendsClub (Legacy)", "desc": "Community social platform rebuilt with PHP & JS after Wapka.", "link": "https://web.facebook.com/gvfriendsclub1", "tech": ["Core PHP", "JavaScript"] }
+      {
+        "title": "Microcredit Manager",
+        "desc": "Microcredit loan management app for local clients."
+      },
+      {
+        "title": "News Portal CMS",
+        "desc": "Bespoke content management tailored to client workflows.",
+        "link": "https://web.archive.org/web/20220423103442/https://newsnarayanganjbd.com/"
+      },
+      {
+        "title": "Screenshot Capture",
+        "desc": "Node.js package to capture website screenshots with Puppeteer.",
+        "link": "https://www.npmjs.com/package/screenshot-capture-tool",
+        "repo": "https://github.com/developersharif/screenshot-capture"
+      },
+      {
+        "title": "PHP Micro Framework",
+        "desc": "Lightweight PHP micro framework for building web applications.",
+        "link": "https://github.com/grayphp/micro"
+      },
+      {
+        "title": "FriendsClub Android",
+        "desc": "Android WebView app for the FriendsClub community."
+      },
+      {
+        "title": "FriendsClub (Legacy)",
+        "desc": "Community social platform rebuilt with PHP & JS after Wapka.",
+        "link": "https://web.facebook.com/gvfriendsclub1"
+      }
     ]
   },
-  "experience": {
-    "heading": "Log.",
-    "intro": "Roles and long-running projects, newest first.",
-    "entries": [
-      { "title": "Software Engineer", "org": "Doplac.com", "period": "2024 — 2026", "desc": "Building production systems and features while honing DX." },
-      { "title": "Founder", "org": "RealBrain", "period": "2023 — Present", "desc": "Delivering custom software and launching indie tools." },
-      { "title": "PineTalk.com", "org": "Indie product", "period": "2025 — 2026", "desc": "WebRTC video chat with scalable signaling and TURN/STUN." },
-      { "title": "UBuilder", "org": "Private project", "period": "2024 — 2025", "desc": "Cross-platform packager for Python/PHP/Node apps (C/C++)." },
-      { "title": "FriendsClub Rebuild", "org": "Community platform", "period": "2019 — 2020", "desc": "Social platform rebuilt in PHP & JavaScript." }
+  "about": {
+    "heading": "About",
+    "story": [
+      "I first discovered the magic of building for the web through <a href='https://web.archive.org/web/20081225005834/http://www.wapka.mobi/wapka_index.html' target='_blank' rel='noopener noreferrer'>Wapka</a>. Inspired, I created FriendsClub, a small social platform where people could post, chat, and connect.",
+      "When <a href='https://web.archive.org/web/20190121055018/http://wapka.mobi/' target='_blank' rel='noopener noreferrer'>Wapka shut down</a>, I doubled down on learning to build it all myself. PHP was my starting point, then JavaScript to rebuild FriendsClub from scratch. That rebuild became the pattern for everything since: find the missing tool, then build it."
+    ],
+    "photo": {
+      "slug": "friendsclub",
+      "w": 512,
+      "h": 640,
+      "alt": "FriendsClub community site",
+      "caption": "FriendsClub, the first thing I shipped"
+    },
+    "jobsTitle": "Where I’ve worked",
+    "jobs": [
+      {
+        "title": "Software Engineer",
+        "org": "Doplac.com",
+        "period": "2024–2026"
+      },
+      {
+        "title": "Founder",
+        "org": "RealBrain",
+        "period": "2023 to now"
+      }
+    ],
+    "skillsTitle": "What I work with",
+    "skills": [
+      {
+        "label": "Strongest in",
+        "items": [
+          "Node.js",
+          "Express",
+          "PHP",
+          "Vue 3",
+          "TypeScript",
+          "Inertia.js",
+          "Linux & Bash",
+          "WebSockets"
+        ]
+      },
+      {
+        "label": "Comfortable with",
+        "items": [
+          "Laravel",
+          "Python",
+          "FastAPI / Django",
+          "PostgreSQL",
+          "MySQL",
+          "Redis",
+          "FFmpeg",
+          "Docker",
+          "GSAP",
+          "CSS",
+          "React",
+          "Alpine.js",
+          "Make / CMake",
+          "ONNX",
+          "Tcl/Tk",
+          "NGINX",
+          "WebRTC"
+        ]
+      },
+      {
+        "label": "Know my way around",
+        "items": [
+          "DragonflyDB",
+          "RabbitMQ",
+          "Kubernetes",
+          "C/C++",
+          "WebGL",
+          "WebAssembly",
+          "FrankenPHP"
+        ]
+      },
+      {
+        "label": "Learning",
+        "items": [
+          "Svelte"
+        ]
+      }
     ]
   },
   "writing": {
-    "heading": "Writing.",
-    "intro": "Notes and articles, pulled from Medium.",
-    "medium": "https://developersharif.medium.com/"
+    "heading": "Writing",
+    "medium": "https://developersharif.medium.com/",
+    "posts": [
+      {
+        "title": "I Got Tired of Using 3 Keyboards, So I Built This!",
+        "date": "2026-08-23",
+        "link": "https://developersharif.medium.com/i-got-tired-of-using-3-keyboards-so-i-built-this-78a047b43ac4"
+      },
+      {
+        "title": "From Clicks to Intent: The New Shape of Software",
+        "date": "2026-04-08",
+        "link": "https://developersharif.medium.com/from-clicks-to-intent-the-new-shape-of-software-b103803c81c7"
+      },
+      {
+        "title": "The Silent Revolution Inside Your CPU",
+        "date": "2026-02-26",
+        "link": "https://developersharif.medium.com/the-silent-revolution-inside-your-cpu-174260a0ec96"
+      },
+      {
+        "title": "Reverse Engineering for Beginners: How I Learned to Read a Computer’s Mind",
+        "date": "2025-09-17",
+        "link": "https://developersharif.medium.com/reverse-engineering-for-beginners-how-i-learned-to-read-a-computers-mind-8c5d1137a4e0"
+      },
+      {
+        "title": "We’re Entering the Agentic Era — And Most People Don’t See It Yet",
+        "date": "2025-06-19",
+        "link": "https://developersharif.medium.com/were-entering-the-agentic-era-and-most-people-don-t-see-it-yet-ffa4fa86cb5f"
+      }
+    ]
   },
   "contact": {
-    "heading": "Let's build something that ships.",
-    "line": "Open to interesting problems: realtime systems, developer tooling, and products that need a builder who owns the whole stack.",
+    "heading": "Need a tool that doesn’t exist yet?",
+    "line": "Tell me what it should do. I like realtime systems, developer tools, and products that need one person across the whole stack.",
     "email": "developersharif@yahoo.com",
     "links": [
-      { "label": "GitHub", "href": "https://github.com/developersharif" },
-      { "label": "LinkedIn", "href": "https://linkedin.com/in/developersharif" },
-      { "label": "X", "href": "https://x.com/developersharif" },
-      { "label": "Medium", "href": "https://developersharif.medium.com/" },
-      { "label": "YouTube", "href": "https://www.youtube.com/channel/UCCD_sBeqiiC4bYvR1VAYRgw" },
-      { "label": "Buy me a coffee", "href": "https://buymeacoffee.com/developersharif" }
+      {
+        "label": "GitHub",
+        "href": "https://github.com/developersharif"
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://linkedin.com/in/developersharif"
+      },
+      {
+        "label": "X",
+        "href": "https://x.com/developersharif"
+      },
+      {
+        "label": "Medium",
+        "href": "https://developersharif.medium.com/"
+      },
+      {
+        "label": "YouTube",
+        "href": "https://www.youtube.com/channel/UCCD_sBeqiiC4bYvR1VAYRgw"
+      },
+      {
+        "label": "Buy me a coffee",
+        "href": "https://buymeacoffee.com/developersharif"
+      }
     ],
-    "cv": "",
-    "status": "Currently: Doplac + RealBrain"
+    "cv": ""
   }
 }

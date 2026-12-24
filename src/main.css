@@ -1,0 +1,70 @@
+:root {
+  --ink: #1a1a1a;
+  --soft: #5e5e5e;
+  --line: #dcdcdc;
+  /* Green of FriendsClub, the first site Sharif shipped. */
+  --green: #0b6b1d;
+  --gutter: clamp(20px, 4vw, 64px);
+  --gap: clamp(20px, 2.5vw, 40px);
+  --section: clamp(88px, 11vw, 168px);
+  --text-l: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem);
+  --text-xl: clamp(2.25rem, 1.6rem + 2.6vw, 4rem);
+  --out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: 'Familjen Grotesk Variable', system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-weight: 500; text-wrap: balance; }
+img { display: block; max-width: 100%; }
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover { color: var(--green); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+::selection { background: #f7c548; color: var(--ink); }
+
+.section { padding: var(--section) var(--gutter) 0; }
+.section__title {
+  font-size: var(--text-xl);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: clamp(28px, 4vw, 56px);
+}
+.sub { font-size: var(--text-l); line-height: 1.25; margin-bottom: 20px; }
+.soft { color: var(--soft); }
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 10;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: #fff;
+}
+.skip:focus { top: 12px; color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
