@@ -18,7 +18,11 @@
         <dl>
           <div v-for="j in data.jobs" :key="j.org">
             <dt class="soft">{{ j.period }}</dt>
-            <dd>{{ j.title }}, {{ j.org }}</dd>
+            <dd>
+              {{ j.title }},
+              <a v-if="j.link" :href="j.link" target="_blank" rel="noopener noreferrer">{{ j.org }}</a>
+              <template v-else>{{ j.org }}</template>
+            </dd>
           </div>
         </dl>
       </div>

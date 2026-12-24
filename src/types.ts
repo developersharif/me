@@ -12,6 +12,8 @@ export interface Project {
   desc: string;
   /** Flat colour behind the screenshot, reused as the name highlight in the hero. */
   color: string;
+  /** Full-width row. Keep the projects between wide ones in pairs. */
+  wide?: boolean;
   link?: string;
   repo?: string;
   tech: string[];
@@ -39,14 +41,14 @@ export type StatementPart = string | { project: string; label?: string };
 export interface PortfolioData {
   name: string;
   nav: { id: string; label: string }[];
-  hero: { statement: StatementPart[]; note: string; photo: { w: number; h: number; alt: string } };
+  hero: { statement: StatementPart[]; note: string; company: { name: string; link: string }; photo: { w: number; h: number; alt: string } };
   work: { heading: string; projects: Project[]; moreTitle: string; more: MoreProject[] };
   about: {
     heading: string;
     story: string[];
     photo: ImageRef;
     jobsTitle: string;
-    jobs: { title: string; org: string; period: string }[];
+    jobs: { title: string; org: string; period: string; link?: string }[];
     skillsTitle: string;
     skills: { label: string; items: string[] }[];
   };

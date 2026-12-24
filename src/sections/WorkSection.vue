@@ -3,11 +3,11 @@
     <h2 id="work-title" class="section__title">{{ data.heading }}</h2>
 
     <div class="grid">
-      <article v-for="(p, i) in data.projects" :id="p.id" :key="p.id" :class="{ wide: i % 3 === 0 }">
+      <article v-for="p in data.projects" :id="p.id" :key="p.id" :class="{ wide: p.wide }">
         <ProjectShot
           class="grid__shot"
           :project="p"
-          :sizes="i % 3 === 0 ? '(min-width: 760px) 80vw, 90vw' : '(min-width: 760px) 42vw, 90vw'"
+          :sizes="p.wide ? '(min-width: 760px) 80vw, 90vw' : '(min-width: 760px) 42vw, 90vw'"
         />
         <div class="grid__text">
           <h3>{{ p.title }}</h3>

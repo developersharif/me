@@ -33,7 +33,8 @@ All copy, links and project colours are in `src/data/portfolio.json`, typed by
 - `hero.statement` mixes plain strings with `{ "project": "<id>" }` references.
 - Projects need `color` and either `image` (files at
   `public/assets/work/<slug>-800.webp` and `-1600.webp`) or `terminal` lines.
-  Every third project is shown full width.
+  `wide: true` gives a project a
+  full-width row; keep the ones in between in pairs.
 - `writing.posts` is the fallback list; the live Medium feed replaces it on load.
 - Set `contact.cv` to a file in `public/` (e.g. `/cv.pdf`) to show a CV link.
 

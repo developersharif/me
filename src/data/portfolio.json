@@ -22,6 +22,10 @@
     "statement": [
       "I’m Sharif. When I can’t find the right tool, I build it: ",
       {
+        "project": "easyswitch"
+      },
+      " for one keyboard across every computer, ",
+      {
         "project": "pinetalk"
       },
       " for video calls, ",
@@ -43,16 +47,39 @@
       },
       " for packing any of it into one file."
     ],
-    "note": "Fullstack engineer, self-taught since 2018. Founder of RealBrain.",
+    "note": "Fullstack engineer, self-taught since 2018. Founder of ",
     "photo": {
       "w": 1536,
       "h": 1024,
       "alt": "Sharif at a desk with code open on two monitors"
+    },
+    "company": {
+      "name": "RealBrain",
+      "link": "https://realbrain.cc/"
     }
   },
   "work": {
     "heading": "Work",
     "projects": [
+      {
+        "id": "easyswitch",
+        "title": "EasySwitch",
+        "desc": "One keyboard and mouse for all your computers. Slide the cursor off one screen and onto the next, and your clipboard and files go with it. Runs on macOS, Windows and Linux, over your own network.",
+        "link": "https://easyswitch.realbrain.cc/",
+        "tech": [
+          "Rust",
+          "Slint",
+          "Tokio"
+        ],
+        "image": {
+          "slug": "easyswitch",
+          "w": 809,
+          "h": 612,
+          "alt": "EasySwitch window with a map of six arranged computers above a list of five connected devices"
+        },
+        "color": "#c6e06a",
+        "wide": true
+      },
       {
         "id": "pinetalk",
         "title": "PineTalk",
@@ -72,7 +99,8 @@
           "h": 833,
           "alt": "PineTalk video room interface"
         },
-        "color": "#86cfae"
+        "color": "#86cfae",
+        "wide": true
       },
       {
         "id": "bgremover",
@@ -125,7 +153,8 @@
           "h": 923,
           "alt": "PHP GUI demo window"
         },
-        "color": "#f79777"
+        "color": "#f79777",
+        "wide": true
       },
       {
         "id": "ridemint",
@@ -183,7 +212,8 @@
           "  ▸ linking native shims     ok",
           "  ▸ emitting ./dist/app      12.4 MB",
           "✓ single binary ready"
-        ]
+        ],
+        "wide": true
       }
     ],
     "moreTitle": "Also built",
@@ -242,7 +272,8 @@
       {
         "title": "Founder",
         "org": "RealBrain",
-        "period": "2023 to now"
+        "period": "2023 to now",
+        "link": "https://realbrain.cc/"
       }
     ],
     "skillsTitle": "What I work with",

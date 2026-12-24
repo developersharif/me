@@ -22,7 +22,7 @@
             >{{ part.label || byId[part.project].title }}</a>
           </template>
         </h1>
-        <p class="hero__note">{{ data.note }}</p>
+        <p class="hero__note">{{ data.note }}<a :href="data.company.link" target="_blank" rel="noopener noreferrer">{{ data.company.name }}</a>.</p>
       </div>
     </div>
 
@@ -136,11 +136,14 @@ h1 a:hover, h1 a.on { color: inherit; background-size: 100% 88%; }
   .hero {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    height: 100svh;
-    min-height: 680px;
-    max-height: 1100px;
+    /* Grows with the sentence instead of clipping it. */
+    min-height: clamp(600px, 100svh, 1100px);
   }
+  .hero__text { gap: 32px; }
+  h1 { font-size: clamp(1.75rem, min(0.4rem + 2.85vw, 5.3svh), 3.25rem); }
   .hero__photo {
+    position: absolute;
+    inset: 0;
     height: 100%;
     object-fit: cover;
     object-position: 14% 50%;
